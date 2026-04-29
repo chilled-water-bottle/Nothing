@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nothing — The Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0f;
+            --text: #f0f0f0;
+            --accent: #a78bfa;
+            --accent2: #60a5fa;
+            --muted: #6b7280;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Animated gradient background */
+        .bg-gradient {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(167, 139, 250, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(96, 165, 250, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(244, 114, 182, 0.08) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 20s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .orb-1 {
+            width: 400px; height: 400px;
+            background: var(--accent);
+            top: 10%; left: -5%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px; height: 300px;
+            background: var(--accent2);
+            top: 60%; right: -5%;
+            animation-delay: -7s;
+        }
+
+        .orb-3 {
+            width: 250px; height: 250px;
+            background: #f472b6;
+            bottom: 10%; left: 30%;
+            animation-delay: -14s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -40px) rotate(5deg); }
+            50% { transform: translate(-20px, 20px) rotate(-3deg); }
+            75% { transform: translate(40px, 30px) rotate(7deg); }
+        }
+
+        /* Grid pattern overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Main content */
+        main {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 0.9;
+            background: linear-gradient(135deg, var(--accent), var(--accent2), #f472b6, var(--accent));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 6s ease infinite;
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            color: var(--muted);
+            max-width: 500px;
+            line-height: 1.6;
+            animation: fadeUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            animation: bounce 2s ease infinite, fadeUp 1s ease 0.6s both;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            margin: 0 auto;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-text {
+            font-size: 1.125rem;
+            color: var(--muted);
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        /* Philosophy cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(167, 139, 250, 0.3);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* Nothing counter */
+        .counter-section {
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .counter {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            background: linear-gradient(135deg, var(--accent2), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .counter-label {
+            font-size: 1.25rem;
+            color: var(--muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 1rem 1rem 0;
+        }
+
+        .testimonial blockquote {
+            font-size: 1.125rem;
+            line-height: 1.6;
+            font-style: italic;
+            flex: 1;
+        }
+
+        .testimonial cite {
+            display: block;
+            margin-top: 1rem;
+            color: var(--accent);
+            font-style: normal;
+            font-size: 0.875rem;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 200px);
+            gap: 1rem;
+            margin-top: 4rem;
+        }
+
+        .gallery-item {
+            border-radius: 1rem;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-row: span 2;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+        }
+
+        .gallery-item:nth-child(2) {
+            background: linear-gradient(135deg, #0f3460, #533483);
+        }
+
+        .gallery-item:nth-child(3) {
+            background: linear-gradient(135deg, #2d1b69, #11998e);
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-column: span 2;
+            background: linear-gradient(90deg, #fc466b, #3f5efb);
+        }
+
+        .gallery-item span {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            font-size: 0.875rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* FAQ */
+        .faq {
+            margin-top: 4rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 1.5rem 0;
+        }
+
+        .faq-question {
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-top: 1rem;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 8rem 2rem;
+        }
+
+        .cta h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--bg);
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(167, 139, 250, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--muted);
+            font-size: 0.875rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-row: auto;
+            }
+
+            .gallery-item:nth-child(4) {
+                grid-column: auto;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        /* Smooth reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+
+    <main>
+        <section class="hero">
+            <h1>Nothing.</h1>
+            <p>A profound exploration of absolutely nothing. Welcome to the void — it's beautiful here.</p>
+            <div class="scroll-indicator">
+                <span></span>
+            </div>
+        </section>
+
+        <section class="reveal">
+            <span class="section-label">Introduction</span>
+            <h2 class="section-title">What is Nothing?</h2>
+            <p class="section-text">Nothing is everything you're not experiencing right now. It's the space between these words, the silence between the notes, the pause before the punchline that never comes. Nothing has been here all along, waiting patiently to be noticed.</p>
+        </section>
+
+        <section class="reveal">
+            <span class="section-label">Philosophy</span>
+            <h2 class="section-title">The Art of Nothing</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">◌</div>
+                    <h3>Emptiness is Full</h3>
+                    <p>A bowl is useful only because of the empty space inside. Nothing holds everything together.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">○</div>
+                    <h3>Silence Speaks</h3>
+                    <p>In the absence of noise, you can finally hear what you've been trying to tell yourself.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">◎</div>
+                    <h3>The Void Stares Back</h3>
+                    <p>When you gaze into nothing, nothing gazes also. It's surprisingly polite about it.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="counter-section reveal">
+            <div class="counter" id="counter">0</div>
+            <p class="counter-label">seconds of nothing accomplished</p>
+        </section>
+
+        <section class="reveal">
+            <span class="section-label">Testimonials</span>
+            <h2 class="section-title">What People Say</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <blockquote>"I came looking for something and found nothing. It was exactly what I needed."</blockquote>
+                    <cite>— Someone, Probably</cite>
+                </div>
+                <div class="testimonial">
+                    <blockquote>"The nothing here is of exceptional quality. I've tried nothing from other websites, but this is next-level nothing."</blockquote>
+                    <cite>— A Very Important Person</cite>
+                </div>
+                <div class="testimonial">
+                    <blockquote>"Five stars. Would experience nothing again."</blockquote>
+                    <cite>— Definitely a Real Review</cite>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal">
+            <span class="section-label">Gallery</span>
+            <h2 class="section-title">Visual Nothing</h2>
+            <div class="gallery">
+                <div class="gallery-item"><span>Absolutely nothing</span></div>
+                <div class="gallery-item"><span>Pure void</span></div>
+                <div class="gallery-item"><span>Just emptiness</span></div>
+                <div class="gallery-item"><span>A breathtaking nothing</span></div>
+            </div>
+        </section>
+
+        <section class="reveal">
+            <span class="section-label">FAQ</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq">
+                <div class="faq-item">
+                    <div class="faq-question">What is this website about?</div>
+                    <div class="faq-answer">Nothing. Literally. That's the whole thing.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Is there a deeper meaning?</div>
+                    <div class="faq-answer">Only if you bring one. Nothing doesn't come with meaning pre-installed.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I get a refund?</div>
+                    <div class="faq-answer">This website is free, so no. But we appreciate your commitment to the experience.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Will nothing ever end?</div>
+                    <div class="faq-answer">Nothing is eternal. Unlike this webpage, which you will eventually close.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta reveal">
+            <h2>Ready for Nothing?</h2>
+            <p class="section-text" style="margin: 0 auto 2rem;">Join millions who have already done nothing today. You're probably one of them.</p>
+            <button class="btn" onclick="alert('Nothing happened. Exactly as intended.')">Experience Nothing</button>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Nothing, Inc. — All rights reserved. Nothing was harmed in the making of this website.</p>
+        </footer>
+    </main>
+
+    <script>
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // Counter
+        let start = Date.now();
+        setInterval(() => {
+            const elapsed = Math.floor((Date.now() - start) / 1000);
+            document.getElementById('counter').textContent = elapsed.toLocaleString();
+        }, 1000);
+
+        // FAQ toggle
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                q.parentElement.classList.toggle('active');
+            });
+        });
+
+        // Parallax orbs on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+            document.querySelectorAll('.orb').forEach((orb, i) => {
+                const speed = (i + 1) * 15;
+                orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
